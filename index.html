@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherWhiz - Your Weather Companion</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient-to-br from-blue-400 to-blue-600 min-h-screen transition-all duration-1000" id="bodyBg">
+    <!-- Animated Background Gradient Overlay -->
+    <div id="bgOverlay" class="fixed inset-0 -z-10 transition-all duration-1000 opacity-40"></div>
+    
+    <!-- Main Container -->
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-black bg-opacity-40 backdrop-blur-md border-b border-white border-opacity-20 py-6 sticky top-0 z-50">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-cloud-sun text-4xl text-yellow-300"></i>
+                        <h1 class="text-3xl sm:text-4xl font-bold text-white">WeatherWhiz</h1>
+                    </div>
+                    <button id="refreshBtn" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-all duration-300 flex items-center gap-2">
+                        <i class="fas fa-sync-alt"></i>
+                        <span class="hidden sm:inline">Refresh</span>
+                    </button>
+                </div>
+                
+                <!-- Search Bar -->
+                <div class="flex gap-2">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search for a city..." 
+                        class="flex-1 px-4 py-3 rounded-lg bg-white bg-opacity-20 text-white placeholder-gray-200 focus:outline-none focus:ring-2 focus:ring-yellow-300 transition-all duration-300 backdrop-blur-sm"
+                    >
+                    <button id="searchBtn" class="bg-yellow-400 hover:bg-yellow-500 text-black px-6 py-3 rounded-lg font-semibold transition-all duration-300 flex items-center gap-2">
+                        <i class="fas fa-search"></i>
+                        <span class="hidden sm:inline">Search</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Loading State -->
+            <div id="loadingState" class="flex flex-col items-center justify-center py-20">
+                <div class="animate-spin rounded-full h-16 w-16 border-4 border-white border-t-yellow-300 mb-4"></div>
+                <p class="text-white text-lg font-semibold">Loading weather data...</p>
+            </div>
+            
+            <!-- Error State -->
+            <div id="errorState" class="hidden bg-red-500 bg-opacity-80 text-white p-6 rounded-lg mb-6 flex items-center gap-4">
+                <i class="fas fa-exclamation-circle text-2xl"></i>
+                <div>
+                    <h3 class="font-bold text-lg">Error</h3>
+                    <p id="errorMessage"></p>
+                </div>
+            </div>
+            
+            <!-- Weather Content (Hidden initially) -->
+            <div id="weatherContent" class="hidden">
+                <!-- Current Weather Card -->
+                <div class="bg-white bg-opacity-20 backdrop-blur-md rounded-3xl p-8 mb-8 shadow-2xl border border-white border-opacity-30 hover:bg-opacity-30 transition-all duration-300">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Left Side: Main Weather Info -->
+                        <div class="flex flex-col justify-center">
+                            <h2 id="cityName" class="text-4xl sm:text-5xl font-bold text-white mb-2"></h2>
+                            <p id="weatherDate" class="text-gray-200 text-lg mb-6"></p>
+                            
+                            <div class="flex items-center gap-6 mb-8">
+                                <div class="text-center">
+                                    <i id="weatherIcon" class="fas fa-cloud text-8xl text-yellow-300 drop-shadow-lg"></i>
+                                </div>
+                                <div>
+                                    <div class="text-7xl font-bold text-white" id="temperature">--°</div>
+                                    <p id="weatherDescription" class="text-2xl text-gray-100 capitalize mt-2"></p>
+                                </div>
+                            </div>
+                            
+                            <p id="feelsLike" class="text-gray-200 text-lg"></p>
+                        </div>
+                        
+                        <!-- Right Side: Weather Details -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-white bg-opacity-10 rounded-2xl p-6 backdrop-blur-sm border border-white border-opacity-20 hover:bg-opacity-20 transition-all duration-300">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <i class="fas fa-droplet text-2xl text-blue-300"></i>
+                                    <span class="text-gray-200 font-semibold">Humidity</span>
+                                </div>
+                                <p id="humidity" class="text-3xl font-bold text-white">--%</p>
+                            </div>
+                            
+                            <div class="bg-white bg-opacity-10 rounded-2xl p-6 backdrop-blur-sm border border-white border-opacity-20 hover:bg-opacity-20 transition-all duration-300">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <i class="fas fa-wind text-2xl text-cyan-300"></i>
+                                    <span class="text-gray-200 font-semibold">Wind Speed</span>
+                                </div>
+                                <p id="windSpeed" class="text-3xl font-bold text-white">-- m/s</p>
+                            </div>
+                            
+                            <div class="bg-white bg-opacity-10 rounded-2xl p-6 backdrop-blur-sm border border-white border-opacity-20 hover:bg-opacity-20 transition-all duration-300">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <i class="fas fa-eye text-2xl text-purple-300"></i>
+                                    <span class="text-gray-200 font-semibold">Visibility</span>
+                                </div>
+                                <p id="visibility" class="text-3xl font-bold text-white">-- km</p>
+                            </div>
+                            
+                            <div class="bg-white bg-opacity-10 rounded-2xl p-6 backdrop-blur-sm border border-white border-opacity-20 hover:bg-opacity-20 transition-all duration-300">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <i class="fas fa-gauge text-2xl text-orange-300"></i>
+                                    <span class="text-gray-200 font-semibold">Pressure</span>
+                                </div>
+                                <p id="pressure" class="text-3xl font-bold text-white">-- hPa</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 5-Day Forecast Section -->
+                <div>
+                    <h3 class="text-3xl font-bold text-white mb-6 flex items-center gap-3">
+                        <i class="fas fa-calendar-days"></i>
+                        5-Day Forecast
+                    </h3>
+                    <div id="forecastContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                        <!-- Forecast cards will be dynamically inserted here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="bg-black bg-opacity-40 backdrop-blur-md border-t border-white border-opacity-20 py-6 mt-12">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-300 text-sm">
+                <p>WeatherWhiz © 2024 | Powered by Open-Meteo API</p>
+                <p class="mt-2">Location data is used to provide accurate weather information</p>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

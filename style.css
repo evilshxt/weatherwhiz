@@ -1,0 +1,236 @@
+/* ===========================
+   CUSTOM ANIMATIONS
+   =========================== */
+
+/* Smooth fade-in animation for weather content */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Weather icon rotation animation */
+@keyframes iconRotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Smooth background transition */
+@keyframes bgFade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Pulse animation for refresh button */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* ===========================
+   WEATHER-BASED GRADIENTS
+   =========================== */
+
+/* Clear Sky - Bright and sunny */
+body.weather-clear {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #87CEEB 100%) !important;
+}
+
+/* Partly Cloudy - Mixed conditions */
+body.weather-partly-cloudy {
+    background: linear-gradient(135deg, #87CEEB 0%, #B0C4DE 50%, #E0E6FF 100%) !important;
+}
+
+/* Overcast - Gray and cloudy */
+body.weather-overcast {
+    background: linear-gradient(135deg, #A9A9A9 0%, #D3D3D3 50%, #F5F5F5 100%) !important;
+}
+
+/* Fog - Misty appearance */
+body.weather-fog {
+    background: linear-gradient(135deg, #C0C0C0 0%, #D3D3D3 50%, #E8E8E8 100%) !important;
+}
+
+/* Drizzle - Light rain */
+body.weather-drizzle {
+    background: linear-gradient(135deg, #4A90E2 0%, #7B68EE 50%, #9370DB 100%) !important;
+}
+
+/* Rain - Heavy rain */
+body.weather-rain {
+    background: linear-gradient(135deg, #1E3A8A 0%, #2C5282 50%, #2D3748 100%) !important;
+}
+
+/* Thunderstorm - Dark and dramatic */
+body.weather-thunderstorm {
+    background: linear-gradient(135deg, #1A202C 0%, #2D3748 50%, #4A5568 100%) !important;
+}
+
+/* Snow - Cold and white */
+body.weather-snow {
+    background: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 50%, #7DD3FC 100%) !important;
+}
+
+/* ===========================
+   ELEMENT ANIMATIONS
+   =========================== */
+
+/* Apply fade-in to weather content */
+#weatherContent:not(.hidden) {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Apply fade-in to forecast cards */
+.forecast-card {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Refresh button animation when clicked */
+#refreshBtn.refreshing i {
+    animation: iconRotate 1s linear infinite;
+}
+
+/* Background overlay fade-in */
+#bgOverlay {
+    animation: bgFade 1s ease-out;
+}
+
+/* ===========================
+   CUSTOM STYLES
+   =========================== */
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Forecast card hover effect */
+.forecast-card {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.forecast-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Weather icon glow effect */
+#weatherIcon {
+    filter: drop-shadow(0 0 20px rgba(253, 224, 71, 0.5));
+    transition: all 0.3s ease;
+}
+
+/* Input focus effect */
+input:focus {
+    box-shadow: 0 0 20px rgba(253, 224, 71, 0.3);
+}
+
+/* Button active state */
+button:active {
+    transform: scale(0.98);
+}
+
+/* ===========================
+   RESPONSIVE ADJUSTMENTS
+   =========================== */
+
+@media (max-width: 768px) {
+    /* Adjust font sizes for mobile */
+    h1 {
+        font-size: 1.75rem;
+    }
+    
+    #cityName {
+        font-size: 2rem;
+    }
+    
+    #temperature {
+        font-size: 3.5rem;
+    }
+    
+    #weatherIcon {
+        font-size: 4rem;
+    }
+    
+    /* Stack weather details vertically on mobile */
+    .grid-cols-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===========================
+   LOADING SPINNER
+   =========================== */
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===========================
+   GLASS MORPHISM EFFECT
+   =========================== */
+
+.backdrop-blur-md {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* ===========================
+   TRANSITIONS
+   =========================== */
+
+* {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Prevent transition on transform */
+.forecast-card,
+button,
+input {
+    transition: all 0.3s ease;
+}
